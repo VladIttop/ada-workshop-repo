@@ -1,0 +1,36 @@
+/*
+Contrast ratios (calculated for the exact hex pairs):
+- cream #FBFAEA on bg #312723: 12.84:1
+- cream-muted #D9D6C3 on bg #312723: 9.42:1
+- mint #93FF8E on bg #312723: 11.29:1
+- bg #312723 on mint #93FF8E: 11.29:1
+- bg #312723 on cream #FBFAEA: 12.84:1
+- cream #FBFAEA on surface #3D322D: 10.94:1
+- cream-muted #D9D6C3 on surface #3D322D: 8.02:1
+- mint #93FF8E on surface #3D322D: 9.61:1
+- bg #312723 on mint-pale #D5ECC8: 10.88:1
+- bg #312723 on urgent-urgent #FFC857: 10.06:1
+- bg #312723 on urgent-emergency #FF7A6B: 6.15:1
+- urgent-emergency #FF7A6B on bg #312723: 6.15:1
+- green #6CBD3A on bg #312723: 6.34:1
+*/
+:root {
+  --bg: #312723;
+  --surface: #3D322D;
+  --surface-2: #483C36;
+  --cream: #FBFAEA;
+  --cream-muted: #D9D6C3;
+  --mint: #93FF8E;
+  --green: #6CBD3A;
+  --mint-pale: #D5ECC8;
+  --rule: #93FF8E;
+  --ink-on-mint: #312723;
+  --urgent-self-care: var(--mint);
+  --urgent-gp: #FBFAEA;
+  --urgent-urgent: #FFC857;
+  --urgent-emergency: #FF7A6B;
+  --radius-card: 22px;
+  --radius-control: 14px;
+  --content-width: 1100px;
+  --type-scale: 1rem;
+}

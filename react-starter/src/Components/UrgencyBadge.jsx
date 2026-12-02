@@ -1,4 +1,4 @@
-const labels = { "Self-care": "House Self-care", "See GP": "Clinic See GP", "Urgent": "Clock Urgent", "Emergency": "Alert Emergency" };
+const labels = { "Self-care": "✓ Self-care", "See GP": "• See GP", "Urgent": "⚠ Urgent", "Emergency": "⚠ Emergency" };
 export default function UrgencyBadge({ urgency }) {
   return <span className={`urgency urgency-${urgency.toLowerCase().replace(" ", "-")}`}><span aria-hidden="true">●</span> {labels[urgency] || urgency}</span>;
 }

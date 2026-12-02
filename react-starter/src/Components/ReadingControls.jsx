@@ -1,3 +1,5 @@
+import { Chip } from "./Primitives";
+
 export default function ReadingControls({ prefs, setPrefs }) {
   const levels = ["Simple", "Standard", "Detailed"];
   return (
@@ -7,14 +9,14 @@ export default function ReadingControls({ prefs, setPrefs }) {
         <span id="level-label">Reading level</span>
         <div className="segmented" aria-labelledby="level-label">
           {levels.map((level) => (
-            <button
-              type="button"
+            <Chip
               key={level}
+              selected={prefs.readingLevel === level}
               aria-pressed={prefs.readingLevel === level}
               onClick={() => setPrefs({ ...prefs, readingLevel: level })}
             >
               {level}
-            </button>
+            </Chip>
           ))}
         </div>
       </div>

@@ -4,7 +4,7 @@ export default function RiskIcons({ items }) {
       <h3>Risk in simple terms</h3>
       {items.map((item) => (
         <div className="risk-row" key={item.label}>
-          <span aria-hidden="true">●</span>
+          <span className="risk-dot risk-affected" aria-hidden="true">●</span>
           <p><strong>{item.label}</strong> {item.description}</p>
         </div>
       ))}

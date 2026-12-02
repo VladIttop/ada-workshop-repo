@@ -1,10 +1,12 @@
 import SourceChip from "./SourceChip";
+import { Highlight } from "./Primitives";
 
 export default function VerdictCard({ result }) {
   if (!result) return null;
   return (
-    <article className="verdict-card" aria-live="polite">
-      <h2>Verdict: {result.verdict}</h2>
+    <article className="verdict-card card card-featured" aria-live="polite">
+      <p className="verdict-label">Verdict</p>
+      <h2><Highlight>{result.verdict}</Highlight></h2>
       <p>{result.explanation}</p>
       <h3>Evidence</h3>
       <p>{result.evidence}</p>

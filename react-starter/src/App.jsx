@@ -1,7 +1,8 @@
-import { BrowserRouter, Navigate, Link, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Link, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import AskPage from "./Views/AskPage";
 import CheckPage from "./Views/CheckPage";
+import "./design-tokens.css";
 import "./App.css";
 
 const API = process.env.REACT_APP_API_URL || "http://localhost:8080";
@@ -29,18 +30,25 @@ function App() {
     }
   }, [prefs]);
 
+  function Navigation() {
+    const location = useLocation();
+    return (
+      <nav aria-label="Main navigation">
+        <Link to="/" aria-current={location.pathname === "/" ? "page" : undefined}>Ask</Link>
+        <Link to="/check" aria-current={location.pathname === "/check" ? "page" : undefined}>Check</Link>
+      </nav>
+    );
+  }
+
   return (
     <BrowserRouter>
       <div className={`app text-${prefs.textSize} ${prefs.highContrast ? "high-contrast" : ""}`}>
         <a className="skip-link" href="#main">Skip to main content</a>
         <header className="site-header">
           <Link className="brand" to="/" aria-label="TrustCheck Health home">
-            <span aria-hidden="true">+</span> TrustCheck Health
+            <span className="brand-mark" aria-hidden="true" /> TrustCheck Health
           </Link>
-          <nav aria-label="Main navigation">
-            <Link to="/">Ask</Link>
-            <Link to="/check">Check</Link>
-          </nav>
+          <Navigation />
         </header>
         <main id="main">
           <Routes>
@@ -50,7 +58,7 @@ function App() {
           </Routes>
         </main>
         <footer>
-          <p><strong>Need urgent help?</strong> Call <a href="tel:999">999</a>. For urgent advice use <a href="tel:111">NHS 111</a>.</p>
+          <p><strong>Need urgent help?</strong> Call <a href="tel:999">999</a>. For urgent advice use <a href="tel:111">NHS 111</a>. Emotional crisis: <a href="tel:116123">Samaritans 116 123</a>.</p>
           <p>General information only. This app does not diagnose or replace professional care.</p>
         </footer>
       </div>

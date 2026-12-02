@@ -82,3 +82,9 @@ Edit `python-starter/data/myths.json` for myth cards using the same review proce
 - BM25 can miss paraphrases or retrieve the wrong topic.
 - Misinformation heuristics are simple and do not prove truth.
 - The knowledge base needs clinical review and regular updates.
+
+## Styling
+
+The visual identity uses plain CSS and the existing CRA toolchain. Token values and contrast rationale live in `react-starter/src/design-tokens.css`. Shared editorial primitives live in `react-starter/src/Components/Primitives.jsx`: `Section`, `Card`, `Stat`, `PillBar`, `Highlight`, and `Chip`.
+
+Add a component by reusing these primitives and the existing CSS classes rather than introducing a UI framework or separate style system. Keep Arial/system-font typography, dark espresso surfaces, cream text and mint accents. Use the numbered `Card variant="numbered"` pattern for structured answer and verification steps. Active navigation uses `aria-current="page"`.

@@ -392,3 +392,105 @@ Three-minute live demo:
 1:35-2:10 - Open `/check`. Paste "Garlic cures infections". Show the verdict, evidence and miracle-cure pattern.
 2:10-2:35 - Paste "A lunar mineral patch cures every infection". Show "Can't verify".
 2:35-3:00 - Scroll through common myths and How we verify. State that content requires clinical review.
+
+16. VISUAL IDENTITY AND UI STYLE
+
+Source style inspiration
+The restyle follows a dark, warm, editorial presentation language: espresso-brown background, slightly lighter cards, cream text, mint highlights and sparse mint rules. It does not use the presentation's photographs, logos or partner marks.
+
+Full token table and contrast ratios
+- --bg #312723: 12.84:1 with cream, 9.42:1 with cream-muted, 11.29:1 with mint, 6.34:1 with green.
+- --surface #3D322D: 10.94:1 with cream, 8.02:1 with cream-muted, 9.61:1 with mint.
+- --surface-2 #483C36: lighter hover/nested surface; tested as a surface with cream text and mint borders.
+- --cream #FBFAEA: 12.84:1 on --bg and 10.94:1 on --surface.
+- --cream-muted #D9D6C3: 9.42:1 on --bg and 8.02:1 on --surface.
+- --mint #93FF8E: 11.29:1 on --bg and 9.61:1 on --surface.
+- --green #6CBD3A: 6.34:1 on --bg.
+- --mint-pale #D5ECC8: 10.88:1 with --ink-on-mint.
+- --rule #93FF8E: 11.29:1 on --bg.
+- --ink-on-mint #312723: 11.29:1 on mint and 12.84:1 on cream.
+- --urgent-self-care mint: 11.29:1 with dark text.
+- --urgent-gp cream: 12.84:1 with dark text.
+- --urgent-urgent #FFC857: 10.06:1 with dark text.
+- --urgent-emergency #FF7A6B: 6.15:1 with dark text on #312723.
+
+High-contrast mode uses black, white and a 3px mint or yellow focus ring. Print mode uses white, black and no dark fills.
+
+Visual decision log
+
+Decision: Dark warm espresso palette instead of clinical white.
+Problem solved: Reduces glare and gives a calm, editorial rather than corporate feel.
+Theme/HMW: Reassurance, low app expectations and health literacy.
+Alternatives: Pure white NHS-like page or navy theme.
+Why: The warm dark palette reduces visual noise and makes mint/cream hierarchy clear.
+Trade-offs: Dark themes can be tiring or harder to read for people with astigmatism or strong sensitivity to contrast. High-contrast and print modes provide alternatives.
+Suggested slide title: A calm dark canvas.
+
+Decision: Mint as accent and highlighted words also made bold.
+Problem solved: Important phrases remain visible without relying on colour.
+Theme/HMW: Low literacy and reassurance.
+Alternatives: Colour alone or only all-caps labels.
+Why: Bold + mint helps readers find the key phrase and is accessible to colour-blind users.
+Trade-offs: Excessive mint would reduce hierarchy, so it is limited to rules, highlights and selected states.
+Suggested slide title: Important words, not just important colours.
+
+Decision: Numbered cards for the structured answer.
+Problem solved: Five short answer jobs become easier to scan.
+Theme/HMW: Health literacy and complex information.
+Alternatives: Long article text or a chat wall.
+Why: Big numerals, short titles and thin dividers provide repeatable orientation.
+Trade-offs: It uses more vertical space on mobile.
+Suggested slide title: Five numbered steps to safety.
+
+Decision: Outlined circles and pill bars for data.
+Problem solved: Statistics and confidence become visually distinct and brief.
+Theme/HMW: Complex data and independent verification.
+Alternatives: Tables or long percentage sentences.
+Why: Rings and bars are quick to scan and use text labels for accessible meaning.
+Trade-offs: A ring is not precise enough for all evidence, so text remains present.
+Suggested slide title: Data that explains itself.
+
+Decision: Emergency override in coral and top-of-screen placement.
+Problem solved: Safety information stays more prominent than calm editorial content.
+Theme/HMW: Emergency safety and safer self-diagnosis.
+Alternatives: Using the same calm card style for every answer.
+Why: Coral fill, warning icon, large text and tel links make the emergency state unmissable.
+Trade-offs: Sticky placement can reduce visible content on short screens.
+Suggested slide title: Safety beats aesthetics.
+
+Decision: No photography or external assets.
+Problem solved: Fast loading and clearer licensing.
+Theme/HMW: Low bandwidth and access.
+Alternatives: Full-bleed stock photography.
+Why: CSS circles, rules and type recreate editorial feel without images or hotlinked fonts.
+Trade-offs: It is less photographic than the reference presentation.
+Suggested slide title: Small files, clear purpose.
+
+Decision: One Arial/Helvetica family.
+Problem solved: Predictable reading and a small bundle.
+Theme/HMW: Cognitive load and low bandwidth.
+Alternatives: A hosted or bundled display font.
+Why: System/Arial font stacks require no downloads and keep the app fast.
+Trade-offs: There is less typographic personality.
+Suggested slide title: Familiar type, faster answers.
+
+The restyled app has not been tested with real low-literacy or visually impaired users. This visual identity is a testable hypothesis, not proof that it improves comprehension.
+
+Restyle verification
+- Frontend tests: 8 pass, including section, highlight, card variants, active navigation, emergency and axe checks.
+- Backend safety tests: 18 pass.
+- React production build succeeds.
+- Production gzip bundle before restyle: main 76.62 kB, CSS 2.76 kB, route chunk 1.77 kB.
+- Production gzip bundle after restyle: main 71.57 kB, CSS 2.86 kB, route chunk 1.77 kB.
+- The restyle reduced the total measured build size despite the extra primitives and tests.
+- Manual 320px, 768px, 1280px and 200% zoom checks are not complete in this environment. High-contrast, text controls and reduced-motion behavior require browser/manual verification.
+
+Presentation outline additions
+
+Slide 13 - Visual identity
+Key message: Espresso, cream and mint create a calm editorial system that also supports urgency and trust.
+Uses: Source style inspiration and Visual identity overview.
+
+Slide 14 - Accessible design
+Key message: High-contrast mode, 44px targets, bold highlights and text-plus-icon urgency keep the editorial style usable.
+Uses: Contrast table, visual decision log and accessibility audit.

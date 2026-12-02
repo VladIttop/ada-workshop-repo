@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { API } from "../App";
 import VerdictCard from "../Components/VerdictCard";
+import { Highlight, Section, Card, Stat, PillBar } from "../Components/Primitives";
 
 const bundledMyths = [
   { id: "garlic", claim: "Garlic cures infections", verdict: "False", explanation: "Garlic is a food and may have laboratory activity, but it does not replace infection treatment." },
@@ -67,11 +68,19 @@ export default function CheckPage() {
 
   return (
     <div className="page check-page">
-      <section className="hero">
-        <p className="eyebrow">Check a claim</p>
-        <h1>Does it have trusted support?</h1>
+      <section className="hero section-heading">
+        <p className="section-eyebrow">CHECK · Check a claim</p>
+        <div className="section-rule" aria-hidden="true" />
+        <h1>Check the claim. <Highlight>Find the evidence.</Highlight></h1>
         <p>Paste a post or headline. We will explain what is known.</p>
       </section>
+      <Section eyebrow="WHY THIS MATTERS" id="why-heading" title="">
+        <div className="stat-strip" aria-label="UK health literacy statistics">
+          <Stat value="45%" label="of UK adults do not understand written health information" emphasize />
+          <Stat value="50%" label="of UK adults struggle to access trusted health information" />
+          <Stat value="2/3" label="say independent verification would increase trust" emphasize />
+        </div>
+      </Section>
       <form onSubmit={check} className="check-form">
         <label htmlFor="claim">Claim or post</label>
         <textarea
@@ -89,12 +98,11 @@ export default function CheckPage() {
       {error && <div className="error-state" role="alert"><p>{error}</p></div>}
       {result && <VerdictCard result={result} />}
 
-      <section className="myths" aria-labelledby="myths-heading">
-        <h2 id="myths-heading">Common myths</h2>
+      <Section eyebrow="COMMON MYTHS" id="myths-heading" title="Pre-checked health claims">
         <div className="myth-grid">
           {myths.map((myth) => (
-            <article className="myth-card" key={myth.id}>
-              <span className="verdict-label">{myth.verdict}</span>
+            <Card variant="default" className="myth-card" key={myth.id}>
+              <PillBar label={myth.verdict} emphasize={myth.verdict !== "Supported"} />
               <h3>{myth.claim}</h3>
               <p>{myth.explanation}</p>
               {myth.source && (
@@ -105,21 +113,20 @@ export default function CheckPage() {
               <button type="button" className="secondary" onClick={() => shareOrPrint(myth)}>
                 Share or print
               </button>
-            </article>
+            </Card>
           ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="how-we-verify">
-        <h2>How we verify</h2>
+      <Section eyebrow="HOW WE VERIFY" id="verify-heading" title="How evidence is checked">
         <p>We use named organisations and source tiers. Exact claims can receive a reviewed verdict. Unknown claims receive “Can't verify”.</p>
-        <ul>
-          <li><strong>Official guidance:</strong> UK public health or NHS sources.</li>
-          <li><strong>Clinical guideline:</strong> guidance such as NICE.</li>
-          <li><strong>Regulator:</strong> organisations such as MHRA.</li>
-        </ul>
+        <div className="verify-grid">
+          <Card variant="numbered" number="01" title="Named source"><p>UK public health or NHS sources are listed and linked.</p></Card>
+          <Card variant="numbered" number="02" title="Clinical guideline"><p>Guidance such as NICE is distinguished from general commentary.</p></Card>
+          <Card variant="numbered" number="03" title="Regulator"><p>Sources such as MHRA are labelled by source type.</p></Card>
+        </div>
         <p>Content is only as current as its review date. The rules are simple and can miss context.</p>
-      </section>
+      </Section>
 
       <section className="report-form">
         <h2>Report a problem or suggest a source</h2>
