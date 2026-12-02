@@ -1,0 +1,394 @@
+DESIGN DECISIONS - TRUSTCHECK HEALTH
+
+1. EXECUTIVE SUMMARY
+
+TrustCheck Health addresses a problem: people need trustworthy health information that is fast, understandable and safe. The evidence for this project says 45% of UK adults do not understand written health information, 50% struggle to access trusted information, and two thirds say independent verification would increase trust.
+
+We built a no-login, two-page React and FastAPI prototype. Ask at "/" checks for emergency symptoms before producing structured general guidance. Check at "/check" gives claim verdicts, explains evidence, teaches warning patterns and shows reviewed common myths. Reading controls, source chips, trust information and privacy copy support different users.
+
+This is a prototype, not a clinically validated service or medical device. Its small knowledge base and English-only UK guidance need clinical review. It must not replace emergency care, NHS 111 or a clinician.
+
+2. PROBLEM AND EVIDENCE
+
+The supplied evidence means users face linked barriers: low health and digital literacy makes technical answers hard to use; limited access to trusted sources encourages confident or viral claims; fear and urgency can make misinformation spread; and people want quick answers even when they cannot attend in person.
+
+The independent verification statistic means the app must show who supports an answer, not merely ask users to trust an interface. It shows organisations, titles, links and review dates and says "I don't know" or "Can't verify" when evidence is weak.
+
+Assumption: the supplied evidence guides the prototype, but does not replace testing with the four target groups. The app is a starting point, not proof of effectiveness.
+
+3. USERS AND PERSONAS
+
+AI truster
+Need: visible confidence and sources. Fear: being wrongly reassured by a confident answer. How served: a Trust panel, confidence reason, source chips and honest low-confidence results. Example: a headache question shows possibilities, a source and when to seek help.
+
+Self-diagnoser
+Need: general possibilities rather than a label. Fear: missing a serious condition. How served: red flags run before retrieval, and urgency badges and non-diagnostic copy are visible. Example: chest pain shows the emergency banner before a normal answer.
+
+Low-literacy person
+Need: short words, large text, audio and visual cues. Fear: shame or misunderstanding. How served: Simple/Standard/Detailed, text-size control, high contrast and read aloud. Example: "I have a sore throat" becomes a short summary and direct next step.
+
+Person needing reassurance
+Need: calm tone and one clear action. Fear: panic or vague warnings. How served: calm labels and "what you can do now". Example: a rash answer gives simple care and a clear GP or urgent path.
+
+4. THEME-TO-FEATURE MAPPING
+
+Low app expectations:
+- Fast static myths, clear loading and friendly offline states.
+- Where: CheckPage.jsx; MYTHS fallback in the frontend.
+
+Health literacy:
+- Reading controls, plain answer sections and read aloud.
+- Where: ReadingControls.jsx, AskPage.jsx, AnswerCard.jsx.
+
+Complex data:
+- Urgency badges and a reusable icon/risk visual component.
+- Where: UrgencyBadge.jsx, RiskIcons.jsx.
+
+Misinformation:
+- Pattern explanations and source-matched myth cards.
+- Where: main.py /api/check and CheckPage.jsx.
+
+Data sharing:
+- No health-query storage, analytics or server body logs.
+- Where: main.py; App.jsx preference-only localStorage.
+
+Access:
+- Free no-login pages and NHS 111/999 routes.
+- Where: AskPage.jsx, CheckPage.jsx, App.jsx footer.
+
+Instant information:
+- Static myth cards and deterministic Ask fallback.
+- Where: CheckPage.jsx, knowledge_base.json, main.py fallback_answer.
+
+HMW: accurate shared information:
+- Named sources and source tiers.
+- HMW: health literacy:
+- Reading controls and plain section headings.
+- HMW: access without in-person care:
+- No-login Ask and clear NHS/GP routes.
+- HMW: trustworthy AI:
+- Curated retrieval and "I don't know".
+- HMW: safer self-diagnosis:
+- Emergency first and non-diagnostic copy.
+- HMW: up-to-date free information:
+- Review dates, free endpoints and fallback; live updates remain a future task.
+
+5. WHY EXACTLY TWO PAGES
+
+Two pages match two jobs: ask a concern or check a claim. This keeps low-bandwidth and low-literacy navigation simple.
+
+Alternatives considered:
+- Chat: rejected because long exchanges can hide safety and create false authority.
+- Separate home, Ask and Check pages: rejected because they add choice before the job.
+- Accounts: rejected because they add friction and sensitive data handling.
+
+Deliberately left out: saved history, diagnosis quizzes, analytics, payments, trackers and notifications.
+
+6. DECISION LOG
+
+Decision: No login and no health-query persistence.
+Problem: Privacy and access barriers.
+Theme/HMW: Data sharing and access.
+Alternatives: Accounts, databases or saved chat.
+Why: The experience needs only a one-off question or claim.
+Trade-offs: No history or personalisation.
+Suggested slide title: Private by design.
+
+Decision: Red flags run before AI or answer retrieval.
+Problem: Missed emergency and false reassurance.
+Theme/HMW: Safety and safer self-diagnosis.
+Alternatives: AI-first answer or safety text at the bottom.
+Why: Rule-based detection is immediate and deterministic.
+Trade-offs: Ambiguous wording can be missed or over-trigger.
+Suggested slide title: Safety first, even offline.
+
+Decision: Curated JSON instead of open LLM knowledge.
+Problem: Hallucinated health advice and unsupported claims.
+Theme/HMW: Accuracy and trust.
+Alternatives: Pure generation or live web search.
+Why: Named passages make retrieval auditable and allow refusal.
+Trade-offs: Small coverage and manual review work.
+Suggested slide title: A small verified set beats a confident guess.
+
+Decision: BM25 retrieval and "I don't know".
+Problem: Unsupported questions.
+Theme/HMW: AI trust.
+Alternatives: Fixed map or unrestricted generation.
+Why: The app can show a threshold and return honest uncertainty.
+Trade-offs: Semantic paraphrases may be missed.
+Suggested slide title: Every answer is grounded or omitted.
+
+Decision: Optional constrained LLM plus deterministic fallback.
+Problem: Wording can vary by reading level without depending on an API key.
+Theme/HMW: Literacy and accuracy.
+Alternatives: LLM always on or templates only.
+Why: It rewrites only retrieved content, needs JSON and is discarded on failure or invalid output.
+Trade-offs: External cost, latency and provider behaviour.
+Suggested slide title: AI writes, it does not invent.
+
+Decision: Structured answer format.
+Problem: Chat walls are hard to scan.
+Theme/HMW: Health literacy.
+Alternatives: Chat.
+Why: Summary, meaning, action, help and sources are predictable.
+Trade-offs: Less conversational detail.
+Suggested slide title: Five clear answer sections.
+
+Decision: Visible Trust panel and confidence.
+Problem: People over-trust confident answers.
+Theme/HMW: AI trust.
+Alternatives: Links only or hidden uncertainty.
+Why: Source quality, freshness, confidence and reason are explicit.
+Trade-offs: The confidence label is not clinical certainty.
+Suggested slide title: Show why an answer is trustworthy.
+
+Decision: Source tiers and review dates.
+Problem: "Verified" can be vague.
+Theme/HMW: Independent verification.
+Alternatives: Generic trust badge.
+Why: Official guidance, clinical guidance and regulators are distinguished.
+Trade-offs: A source can be old or not exact.
+Suggested slide title: Who said it, and when.
+
+Decision: Reading controls and readability score.
+Problem: Written information is hard to understand.
+Theme/HMW: Health literacy.
+Alternatives: Fixed language.
+Why: Users choose level and text size; the backend returns a simple score.
+Trade-offs: A score does not prove comprehension.
+Suggested slide title: Let people choose how to read.
+
+Decision: Reusable icon-array risk visual.
+Problem: Natural frequency and percentages are difficult.
+Theme/HMW: Complex data.
+Alternatives: Percentages alone.
+Why: RiskIcons.jsx can render sourced data with repeated icons or bars.
+Trade-offs: Few live numeric entries are included, so the app avoids invented numbers.
+Suggested slide title: Make numbers easier to see.
+
+Decision: Rule-based misinformation patterns.
+Problem: Emotional language can persuade quickly.
+Theme/HMW: Misinformation literacy.
+Alternatives: AI-only judgement.
+Why: A named warning teaches the user what triggered caution.
+Trade-offs: Simple rules miss context or satire.
+Suggested slide title: Teach the warning signs.
+
+Decision: "Can't verify" is normal.
+Problem: Forced labels create false certainty.
+Theme/HMW: Accuracy.
+Alternatives: Supported/false only.
+Why: Weak evidence receives an honest state.
+Trade-offs: It is slower than guessing.
+Suggested slide title: Unknown is a valid answer.
+
+Decision: Semantic accessibility choices.
+Problem: Low vision and keyboard barriers.
+Theme/HMW: Inclusion.
+Alternatives: Dense desktop-only UI.
+Why: Labels, landmarks, live regions and 44px targets support use.
+Trade-offs: More page height.
+Suggested slide title: Inclusion is a daily default.
+
+Decision: Mobile-first, small bundle and no decorative media.
+Problem: Bandwidth and older-device limits.
+Theme/HMW: Access and low app expectations.
+Alternatives: Large UI libraries or images.
+Why: The CRA bundle remains modest and uses system fonts.
+Trade-offs: Less visual customisation.
+Suggested slide title: Small is useful.
+
+Decision: Calm, direct wording.
+Problem: Fear and shame can hide the next action.
+Theme/HMW: Reassurance.
+Alternatives: Alarmist or highly clinical copy.
+Why: It states possibilities and one next step.
+Trade-offs: Some users want more detail.
+Suggested slide title: Calm can still be clear.
+
+Decision: Preference-only storage.
+Problem: Health questions are sensitive.
+Theme/HMW: Privacy.
+Alternatives: Analytics or saved chat.
+Why: Only UI preferences use localStorage.
+Trade-offs: No history or personalisation.
+Suggested slide title: Nothing saved unless you choose it.
+
+Decision: FastAPI and Create React App.
+Problem: Fit the supplied template and keep setup simple.
+Theme/HMW: All.
+Alternatives: Django, Next.js or a database-backed app.
+Why: Existing tooling was retained.
+Trade-offs: CRA and starter setup receive maintenance cost.
+Suggested slide title: Keep what works, change the experience.
+
+Assumptions recorded:
+- UK emergency numbers are correct for the intended audience.
+- No live clinical source or API is available in the prototype.
+- The app is English-only and simple rather than multilingual.
+- Preference storage is allowed but health-query storage is not.
+- A source URL and review date are enough for a prototype, not a clinical audit.
+
+7. SAFETY AND ETHICS
+
+Harm analysis:
+- False reassurance: mitigated by non-diagnostic language, red flags and urgency routes.
+- Missed emergency: mitigated by a red-flag pass before answers.
+- Outdated content: mitigated by visible review dates and limited scope.
+- LLM hallucination: mitigated by optional use, retrieved-only prompts and JSON validation.
+- False misinformation verdict: mitigated by close matching and "Can't verify".
+- Low literacy: mitigated by short copy and reading controls.
+- Over-trust: mitigated by confidence reasons and refusal states.
+
+Residual risks include missed phrases, wrong retrieval, outdated sources, false negatives and no real clinician in the loop. The app never diagnoses or prescribes a dosage.
+
+8. TRUST AND VERIFICATION STRATEGY
+
+The app does not use a generic "AI says" claim. It names organisations, titles and URLs and shows source tiers and review dates. It explicitly distinguishes low or medium confidence and allows "I don't know" and "Can't verify".
+
+This responds to the finding that independent verification can increase trust. Source tiers are prototype labels, not formal clinical validation. Real use needs clinical review and source update monitoring.
+
+9. ACCESSIBILITY AND INCLUSION AUDIT
+
+Done:
+- Semantic HTML, landmarks and labelled forms.
+- Keyboard buttons and visible focus.
+- 44px or larger tap controls.
+- Text size and high-contrast controls.
+- Read-aloud and browser fallback.
+- Mobile-first layout and print styles.
+- System fonts and low-bandwidth components.
+
+Not yet done:
+- Full screen-reader testing.
+- Testing across many browsers and zoom levels.
+- Formal WCAG 2.2 audit.
+- User testing with low-literacy, dyslexia or language-access groups.
+
+10. TESTING SUMMARY
+
+Backend tests cover red flags, false positives and negative cases, BM25 retrieval, safe answer validation, readability, misinformation patterns and Ask/Check/Health/Myths endpoints.
+
+Frontend tests cover emergency banner and call link, VerdictCard and ReadingControls. A production React build has also succeeded.
+
+Not covered: clinical testing, real external LLM calls, every browser's speech API, load testing and assistive-technology testing.
+
+11. LIMITATIONS AND HONEST GAPS
+
+- The content needs clinical review and is not a medical service.
+- The knowledge base is small and UK-only.
+- The app is English-only.
+- No live NHS, NICE or MHRA API integration exists.
+- BM25 can miss paraphrases or return a weak topic.
+- Misinformation patterns are simplistic.
+- Emergency detection can miss unusual wording or context.
+- Optional LLM support depends on a compatible provider.
+- The icon array exists but numeric evidence is limited.
+- No user research proves that comprehension or trust improves.
+
+12. FUTURE ROADMAP
+
+Priority 1:
+- Clinician review and a dated re-review workflow.
+- Expanded emergency and source coverage.
+- Source feedback and incident review.
+
+Priority 2:
+- Live or cached NHS/NICE updates.
+- Multilingual support.
+- Larger vetted knowledge and myth sets.
+
+Priority 3:
+- Offline PWA and voice-first mode.
+- SMS/WhatsApp share channel.
+- User research with low-literacy and screen-reader groups.
+- Privacy-preserving use metrics.
+
+13. SUCCESS METRICS
+
+- 90% or higher of known emergency test phrases trigger the emergency banner.
+- 80% or higher of test users identify the urgent next step.
+- 80% or higher identify at least one misinformation pattern.
+- 100% of unknown Ask matches return a safe answer or "I don't know".
+- 100% of Ask answers include sources, Trust panel and not-a-diagnosis copy.
+- Measure comprehension, safe escalation, false confidence and time to next action.
+- Verify that no health query is persisted or sent to analytics.
+
+These are targets, not current results.
+
+14. PRESENTATION OUTLINE
+
+Slide 1 - The problem
+Key message: Misinformation and low literacy make health information hard to trust.
+Uses: Executive summary and Problem/evidence.
+
+Slide 2 - The four people
+Key message: Design for trusters, self-diagnosers, low-literacy users and reassurance seekers.
+Uses: Personas.
+
+Slide 3 - Two useful jobs
+Key message: Ask a concern or Check a claim.
+Uses: Exactly two pages.
+
+Slide 4 - The Ask journey
+Key message: Safety comes before the answer.
+Uses: Safety and Demo script.
+
+Slide 5 - What earns trust
+Key message: Sources, freshness, confidence and uncertainty.
+Uses: Verification strategy.
+
+Slide 6 - Health literacy choices
+Key message: Plain language and reading controls.
+Uses: Accessibility and Decision log.
+
+Slide 7 - Misinformation checker
+Key message: Explain evidence and teach warning patterns.
+Uses: HMW mapping and verdict decision.
+
+Slide 8 - Architecture
+Key message: Curated retrieval and optional constrained writing.
+Uses: Decision log.
+
+Slide 9 - Safety and ethics
+Key message: Be useful without pretending to diagnose.
+Uses: Safety and limitations.
+
+Slide 10 - Testing and gaps
+Key message: Core flows are tested; clinical review remains.
+Uses: Testing summary.
+
+Slide 11 - Roadmap
+Key message: Review, update and involve users first.
+Uses: Future roadmap.
+
+Slide 12 - Measure success
+Key message: Comprehension and safe escalation matter.
+Uses: Success metrics.
+
+Likely Q&A:
+1. Is this medically validated?
+Answer: No. It is a prototype and needs clinical review.
+
+2. How does it prevent hallucination?
+Answer: It retrieves curated passages, makes LLM use optional and validates JSON. No safe match or failed call returns a template or "I don't know".
+
+3. What happens in an emergency?
+Answer: Rule-based red flags show a banner directing users to 999, NHS 111 or Samaritans where relevant.
+
+4. Why no login?
+Answer: It reduces friction and protects sensitive health questions.
+
+5. Can it prove a claim false?
+Answer: It only gives confident labels for curated matches. Unknown claims return "Can't verify".
+
+15. DEMO SCRIPT
+
+Three-minute live demo:
+
+0:00-0:25 - Open `/`. Explain no login, reading controls and privacy.
+0:25-1:00 - Enter "I have crushing chest pain". The emergency banner appears before any answer. Show 999 and NHS 111.
+1:00-1:35 - Enter "I have a sore throat". Show summary, possibility, action, urgency, source and Trust panel.
+1:35-2:10 - Open `/check`. Paste "Garlic cures infections". Show the verdict, evidence and miracle-cure pattern.
+2:10-2:35 - Paste "A lunar mineral patch cures every infection". Show "Can't verify".
+2:35-3:00 - Scroll through common myths and How we verify. State that content requires clinical review.
